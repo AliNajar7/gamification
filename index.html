@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سؤال برمجتة تفاعلي</title>
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --success-color: #2ECC71;
+            --error-color: #E74C3C;
+            --bg-color: #F4F7F6;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+
+        .quiz-container { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 400px; text-align: center; }
+
+        .question { font-size: 1.2rem; margin-bottom: 1.5rem; color: #333; }
+
+        .options-min { display: flex; flex-direction: column; gap: 10px; }
+
+        .option-btn {
+            padding: 12px; border: 2px solid #ddd; border-radius: 8px; background: none; cursor: pointer; transition: all 0.3s ease; font-size: 1rem;
+        }
+
+        .option-btn:hover { background-color: #f0f0f0; border-color: var(--primary-color); }
+
+        /* تأثيرات التعزيز البصري */
+        .correct { background-color: var(--success-color) !important; color: white; border-color: var(--success-color) !important; animation: bounce 0.5s; }
+        .wrong { background-color: var(--error-color) !important; color: white; border-color: var(--error-color) !important; animation: shake 0.4s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        #feedback-text { margin-top: 15px; font-weight: bold; height: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="question">ما هو الوسم المسؤول عن إنشاء رابط تشعبي في HTML؟</div>
+    <div class="options-min">
+        <button class="option-btn" onclick="checkAnswer(this, false)"><a> &lt;link&gt; </a></button>
+        <button class="option-btn" onclick="checkAnswer(this, true)"><a> &lt;a&gt; </a></button>
+        <button class="option-btn" onclick="checkAnswer(this, false)"><a> &lt;href&gt; </a></button>
+    </div>
+    <div id="feedback-text"></div>
+</div>
+
+<audio id="success-sound" src="https://www.soundjay.com/buttons/sounds/button-37a.mp3"></audio>
+<audio id="error-sound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+    function checkAnswer(btn, isCorrect) {
+        // منع النقر المتكرر
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(b => b.disabled = true);
+
+        const feedbackText = document.getElementById('feedback-text');
+        
+        if (isCorrect) {
+            btn.classList.add('correct');
+            feedbackText.innerText = "رائع! إجابة صحيحة 🌟";
+            feedbackText.style.color = "#2ECC71";
+            document.getElementById('success-sound').play();
+        } else {
+            btn.classList.add('wrong');
+            feedbackText.innerText = "حاول مرة أخرى! ❌";
+            feedbackText.style.color = "#E74C3C";
+            document.getElementById('error-sound').play();
+        }
+    }
+</script>
+
+</body>
+</html>
